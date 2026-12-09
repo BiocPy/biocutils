@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from collections.abc import Sequence
 from functools import singledispatch
 from typing import Any
@@ -82,7 +83,7 @@ def duplicated(x: Any, incomparables: set | Sequence = None, from_last: bool = F
 
     if incomparables is None:
         incomparables = set()
-    
+
     available = set()
     output = numpy.ndarray(len(x), dtype=numpy.bool_)
 
@@ -109,7 +110,7 @@ def duplicated(x: Any, incomparables: set | Sequence = None, from_last: bool = F
 def _duplicated_Factor(x: Factor, incomparables: set | Sequence = None, from_last: bool = False) -> numpy.ndarray:
     if incomparables is None:
         incomparables = set()
-    
+
     present = []
     for lev in x.get_levels():
         if lev in incomparables:
@@ -206,5 +207,5 @@ def unique(x: Any, incomparables: set | Sequence = None, from_last: bool = False
     """
     if incomparables is None:
         incomparables = set()
-    
+
     return subset(x, numpy.where(numpy.logical_not(duplicated(x, incomparables=incomparables, from_last=from_last)))[0])

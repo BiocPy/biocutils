@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from collections.abc import Sequence
 from functools import singledispatch
 from typing import Any
@@ -87,22 +88,22 @@ def split(
 
     if skip is None:
         skip = [None, numpy.ma.masked]
-    
+
     if isinstance(f, Factor):
         if drop:
             f = f.drop_unused_levels()
-        
+
         if len(skip) > 0:
             levels = []
             reindex = []
-            
+
             for lev in f.get_levels():
                 ix = -1
                 if lev not in skip:
                     ix = len(levels)
                     levels.append(lev)
                 reindex.append(ix)
-            
+
             indices = []
             for code in f.get_codes():
                 if code >= 0:
@@ -119,7 +120,7 @@ def split(
                     levels.add(y)
         else:
             levels = set(f)
-        
+
         levels = sorted(list(levels))
         indices = match(f, levels)
 
@@ -129,11 +130,11 @@ def split(
     collected = []
     for lev in levels:
         collected.append([])
-    
+
     for i, j in enumerate(indices):
         if j >= 0:
             collected[j].append(i)
-    
+
     for i, c in enumerate(collected):
         collected[i] = subset(x, c)
 
