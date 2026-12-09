@@ -65,7 +65,7 @@ class BooleanList(NamedList):
             _validate:
                 Internal use only.
         """
-        if data is not None:
+        if _validate and data is not None:
             if isinstance(data, BooleanList):
                 data = data._data
             else:
@@ -73,7 +73,7 @@ class BooleanList(NamedList):
                     data = data._data
 
                 original = data
-                data = list(_coerce_to_bool(item) for item in original)
+                data = [_coerce_to_bool(item) for item in original]
 
         super().__init__(data, names, _validate=_validate)
 

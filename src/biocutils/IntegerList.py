@@ -97,6 +97,6 @@ class IntegerList(NamedList):
         """Calls :py:meth:`~biocutils.NamedList.NamedList.safe_append` after coercing ``value`` to a integer."""
         return super().safe_append(_coerce_to_int(value), in_place=in_place)
 
-    def safe_extend(self, other: Iterable, in_place: bool = True) -> IntegerList:
+    def safe_extend(self, other: Iterable, in_place: bool = False) -> IntegerList:
         """Calls :py:meth:`~biocutils.NamedList.NamedList.safe_extend` after coercing elements of ``other`` to integers."""
         return super().safe_extend((_coerce_to_int(y) for y in other), in_place=in_place)

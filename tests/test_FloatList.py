@@ -83,6 +83,12 @@ def test_FloatList_mutations():
     x.append(None)
     assert x[-1] == None
 
+    # Safe extend (copy-on-modify by default):
+    orig = FloatList([1, 2])
+    ext = orig.safe_extend(["3.5", None])
+    assert orig.as_list() == [1.0, 2.0]
+    assert ext.as_list() == [1.0, 2.0, 3.5, None]
+
 
 def test_FloatList_generics():
     x = FloatList([ 1.1, 2.2, 3.3, 4.4 ])
