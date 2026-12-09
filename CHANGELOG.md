@@ -1,9 +1,12 @@
 # Changelog
 
-## Version 0.5.0 - 0.5.1
+## Version 0.5.0 - 0.5.2
 
 - Migate the package to `hatch`.
 - Add index and list based methods to `Names` and `NamedList` classes.
+- update deepcopy dunder method, fix coverage report generation for codecov
+- Update tests action to use find-supported-python
+- Replace mutable default args with None and add checks, fix typos
 
 ## Version 0.4.0 - 0.4.2
 
