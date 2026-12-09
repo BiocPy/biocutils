@@ -437,19 +437,18 @@ class Names:
         """Alias for :py:attr:`~copy`."""
         return self.copy()
 
-    def __deepcopy__(self, memo=None, _nil=[]) -> Names:
+    def __deepcopy__(self, memo: dict[int, Any] | None = None) -> Names:
         """
         Args:
             memo:
                 See :py:func:`~copy.deepcopy` for details.
 
-            _nil:
-                See :py:func:`~copy.deepcopy` for details.
-
         Returns:
             A deep copy of this ``Names`` object with the same contents.
         """
-        return type(self)(deepcopy(self._names, memo, _nil), _validate=False)
+        if memo is None:
+            memo = {}
+        return type(self)(deepcopy(self._names, memo), _validate=False)
 
     @property
     def is_unique(self) -> bool:

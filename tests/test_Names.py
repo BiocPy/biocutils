@@ -99,6 +99,11 @@ def test_Names_copying():
     assert z.as_list() == [ "Aaron", "2", "3", "4" ]
     assert x.as_list() == [ "1", "2", "3", "4" ]
 
+    z2 = x.__deepcopy__()
+    z2[0] = "Jay"
+    assert z2.as_list() == [ "Jay", "2", "3", "4" ]
+    assert x.as_list() == [ "1", "2", "3", "4" ]
+
 
 def test_Names_insertion():
     x = Names([1,2,3,4])
