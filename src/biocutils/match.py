@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Sequence
 from functools import singledispatch
 from typing import Any, Literal
@@ -15,7 +17,7 @@ class MatchIndex:
         self,
         targets: Any,
         duplicate_method: Literal["first", "last", "any"] = "first",
-        incomparables: set | Sequence = set(),
+        incomparables: set | Sequence = None,
         dtype: numpy.dtype | None = None,
         fail_missing: bool | None = None,
     ):
@@ -38,6 +40,9 @@ class MatchIndex:
         """
 
         from .Factor import Factor
+
+        if incomparables is None:
+            incomparables = set()
 
         if isinstance(targets, dict):
             # Back-compatible behavior.
@@ -84,7 +89,7 @@ class MatchIndex:
             upper_bound = len(targets)
 
         if dtype is None:
-            dtype = numpy.min_scalar_type(-upper_bound) # get a signed type to store -1 for missing values.
+            dtype = numpy.min_scalar_type(-upper_bound)  # get a signed type to store -1 for missing values.
         self._dtype = dtype
 
         if fail_missing is None:
@@ -147,7 +152,7 @@ class MatchIndex:
 def create_match_index(
     targets: Any,
     duplicate_method: Literal["first", "last", "any"] = "first",
-    incomparables: set | Sequence = set(),
+    incomparables: set | Sequence = None,
     dtype: numpy.dtype | None = None,
     fail_missing: bool | None = None,
 ) -> MatchIndex:
@@ -225,6 +230,9 @@ def create_match_index(
         >>> fobj.match(fx)
     """
 
+    if incomparables is None:
+        incomparables = set()
+
     return MatchIndex(
         targets, duplicate_method=duplicate_method, incomparables=incomparables, dtype=dtype, fail_missing=fail_missing
     )
@@ -235,7 +243,7 @@ def match(
     x: Any,
     targets: Any,
     duplicate_method: Literal["first", "last", "any"] = "first",
-    incomparables: set | Sequence = set(),
+    incomparables: set | Sequence = None,
     dtype: numpy.dtype | None = None,
     fail_missing: bool | None = None,
 ) -> numpy.ndarray:
@@ -322,6 +330,9 @@ def match(
         ...     duplicate_method="last",
         ... )
     """
+
+    if incomparables is None:
+        incomparables = set()
 
     obj = create_match_index(
         targets, duplicate_method=duplicate_method, incomparables=incomparables, dtype=dtype, fail_missing=fail_missing

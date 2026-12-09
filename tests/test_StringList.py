@@ -83,6 +83,12 @@ def test_StringList_mutations():
     x.append(None)
     assert x[-1] == None
 
+    # Safe extend (copy-on-modify by default):
+    orig = StringList([1, 2])
+    ext = orig.safe_extend([3, None])
+    assert orig.as_list() == ["1", "2"]
+    assert ext.as_list() == ["1", "2", "3", None]
+
 
 def test_StringList_generics():
     x = StringList([1,2,3,4])

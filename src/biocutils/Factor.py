@@ -3,6 +3,7 @@ from __future__ import annotations
 import warnings
 from collections.abc import Sequence
 from copy import copy, deepcopy
+from typing import Any
 
 import numpy
 
@@ -248,7 +249,7 @@ class Factor:
         """Alias for :py:meth:`~get_names`."""
         return self.get_names()
 
-    def set_names(self, names: Names | None, in_place: bool = False) -> NamedList:
+    def set_names(self, names: Names | None, in_place: bool = False) -> Factor:
         """
         Args:
             names:
@@ -692,11 +693,17 @@ class Factor:
             _validate=False,
         )
 
-    def __deepcopy__(self, memo) -> Factor:
+    def __deepcopy__(self, memo: dict[int, Any] | None = None) -> Factor:
         """
+        Args:
+            memo:
+                See :py:func:`~copy.deepcopy` for details.
+
         Returns:
             A deep copy of the ``Factor`` object.
         """
+        if memo is None:
+            memo = {}
         return type(self)(
             deepcopy(self._codes, memo),
             levels=deepcopy(self._levels, memo),

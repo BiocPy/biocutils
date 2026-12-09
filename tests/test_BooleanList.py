@@ -83,6 +83,12 @@ def test_BooleanList_mutations():
     x.append(None)
     assert x[-1] is None
 
+    # Safe extend (copy-on-modify by default):
+    orig = BooleanList([True, False])
+    ext = orig.safe_extend([1, None])
+    assert orig.as_list() == [True, False]
+    assert ext.as_list() == [True, False, True, None]
+
 
 def test_BooleanList_generics():
     x = BooleanList([False, False, True, True])

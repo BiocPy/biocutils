@@ -96,6 +96,6 @@ class FloatList(NamedList):
         """Calls :py:meth:`~biocutils.NamedList.NamedList.safe_append` after coercing ``value`` to a float."""
         return super().safe_append(_coerce_to_float(value), in_place=in_place)
 
-    def safe_extend(self, other: Iterable, in_place: bool = True) -> FloatList:
+    def safe_extend(self, other: Iterable, in_place: bool = False) -> FloatList:
         """Calls :py:meth:`~biocutils.NamedList.NamedList.safe_extend` after coercing elements of ``other`` to floats."""
         return super().safe_extend((_coerce_to_float(y) for y in other), in_place=in_place)

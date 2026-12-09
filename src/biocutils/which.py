@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Sequence
 
 import numpy
@@ -25,6 +27,7 @@ def which(
         found = numpy.where(x)[0]
         if dtype is not None:
             found = found.astype(dtype=dtype, copy=False, order="A")
+
         return found
 
     dtype = numpy.min_scalar_type(len(x))
@@ -32,4 +35,5 @@ def which(
     for i, y in enumerate(x):
         if y:
             found.append(i)
+
     return numpy.array(found, dtype=dtype)

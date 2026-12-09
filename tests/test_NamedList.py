@@ -231,10 +231,18 @@ def test_NamedList_copy():
     assert y.as_list() == x.as_list()
     assert y.get_names() is None
 
-    x = NamedList([1,2,3,4], names=["A", "B", "C", "D"])
+    x = NamedList([[1, 2], [3, 4]], names=["A", "B"])
     y = deepcopy(x)
     assert y.as_list() == x.as_list()
     assert y.get_names() == x.get_names()
+    y[0].append(99)
+    assert x[0] == [1, 2]
+
+    y2 = x.__deepcopy__()
+    assert y2.as_list() == x.as_list()
+    assert y2.get_names() == x.get_names()
+    y2[1].append(100)
+    assert x[1] == [3, 4]
 
 
 def test_NamedList_generics():

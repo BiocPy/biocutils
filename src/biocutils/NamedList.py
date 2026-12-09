@@ -620,21 +620,20 @@ class NamedList:
         """Alias for :py:meth:`~copy`."""
         return self.copy()
 
-    def __deepcopy__(self, memo=None, _nil=[]) -> NamedList:
+    def __deepcopy__(self, memo: dict[int, Any] | None = None) -> NamedList:
         """
         Args:
             memo:
                 See :py:func:`~copy.deepcopy` for details.
 
-            _nil:
-                See :py:func:`~copy.deepcopy` for details.
-
         Returns:
             A deep copy of a ``NamedList`` with the same contents.
         """
+        if memo is None:
+            memo = {}
         return type(self)(
-            deepcopy(self._data, memo, _nil),
-            names=deepcopy(self._names, memo, _nil),
+            deepcopy(self._data, memo),
+            names=deepcopy(self._names, memo),
             _validate=False,
         )
 

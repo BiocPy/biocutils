@@ -271,6 +271,13 @@ def test_Factor_copy():
     out = copy.copy(f)
     assert f.get_names() == out.get_names()
 
+    out_deep = f.__deepcopy__()
+    assert (f.get_codes() == out_deep.get_codes()).all()
+    assert f.get_levels() == out_deep.get_levels()
+    assert f.get_names() == out_deep.get_names()
+    out_deep._codes[0] = 4
+    assert f.get_codes()[0] == 0
+
 
 def test_Factor_generics():
     f = Factor([0,1,2,3,4], levels=["A", "B", "C", "D", "E"])
