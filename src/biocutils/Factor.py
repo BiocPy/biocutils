@@ -249,7 +249,7 @@ class Factor:
         """Alias for :py:meth:`~get_names`."""
         return self.get_names()
 
-    def set_names(self, names: Names | None, in_place: bool = False) -> NamedList:
+    def set_names(self, names: Names | None, in_place: bool = False) -> Factor:
         """
         Args:
             names:

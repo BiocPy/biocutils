@@ -1,3 +1,4 @@
+from __future__ import annotations
 from collections.abc import Sequence
 from functools import singledispatch
 from typing import Any
@@ -11,7 +12,7 @@ from .subset import subset
 @singledispatch
 def order(
     x: Any,
-    force_last: set | Sequence = [None, numpy.ma.masked, numpy.nan],
+    force_last: set | Sequence = None,
     decreasing: bool = False,
     dtype: numpy.dtype | None = None,
 ) -> numpy.ndarray:
@@ -122,6 +123,9 @@ def order(
         ... )
     """
 
+    if force_last is None:
+        force_last = [None, numpy.ma.masked, numpy.nan]
+    
     collected = []
     forced = []
     if len(force_last) > 0:
@@ -151,10 +155,13 @@ def order(
 @order.register
 def _order_Factor(
     x: Factor,
-    force_last: set | Sequence = set([None]),
+    force_last: set | Sequence = None,
     decreasing: bool = False,
     dtype: numpy.dtype | None = None,
 ) -> numpy.ndarray:
+    if force_last is None:
+        force_last = set([None])
+    
     new_force_last = set()
     for i, lev in enumerate(x.get_levels()):
         if lev in force_last:
@@ -167,7 +174,7 @@ def _order_Factor(
 
 
 @singledispatch
-def sort(x: Any, force_last: set | Sequence = [None, numpy.ma.masked], decreasing: bool = False) -> Any:
+def sort(x: Any, force_last: set | Sequence = None, decreasing: bool = False) -> Any:
     """
     Sort an arbitrary iterable sequence.
 
@@ -212,4 +219,7 @@ def sort(x: Any, force_last: set | Sequence = [None, numpy.ma.masked], decreasin
         ...     )
         ... )
     """
+    if force_last is None:
+        force_last = [None, numpy.ma.masked]
+    
     return subset(x, order(x, force_last=force_last, decreasing=decreasing))
