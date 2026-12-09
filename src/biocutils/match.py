@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from collections.abc import Sequence
 from functools import singledispatch
 from typing import Any, Literal
@@ -42,7 +43,7 @@ class MatchIndex:
 
         if incomparables is None:
             incomparables = set()
-        
+
         if isinstance(targets, dict):
             # Back-compatible behavior.
             import warnings
@@ -231,7 +232,7 @@ def create_match_index(
 
     if incomparables is None:
         incomparables = set()
-    
+
     return MatchIndex(
         targets, duplicate_method=duplicate_method, incomparables=incomparables, dtype=dtype, fail_missing=fail_missing
     )
@@ -332,7 +333,7 @@ def match(
 
     if incomparables is None:
         incomparables = set()
-    
+
     obj = create_match_index(
         targets, duplicate_method=duplicate_method, incomparables=incomparables, dtype=dtype, fail_missing=fail_missing
     )

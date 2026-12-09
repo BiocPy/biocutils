@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from collections.abc import Sequence
 from functools import singledispatch
 from typing import Any
@@ -125,7 +126,7 @@ def order(
 
     if force_last is None:
         force_last = [None, numpy.ma.masked, numpy.nan]
-    
+
     collected = []
     forced = []
     if len(force_last) > 0:
@@ -161,7 +162,7 @@ def _order_Factor(
 ) -> numpy.ndarray:
     if force_last is None:
         force_last = set([None])
-    
+
     new_force_last = set()
     for i, lev in enumerate(x.get_levels()):
         if lev in force_last:
@@ -221,5 +222,5 @@ def sort(x: Any, force_last: set | Sequence = None, decreasing: bool = False) ->
     """
     if force_last is None:
         force_last = [None, numpy.ma.masked]
-    
+
     return subset(x, order(x, force_last=force_last, decreasing=decreasing))
